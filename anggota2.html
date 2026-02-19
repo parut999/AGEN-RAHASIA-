@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Biodata Kevin Gabriel P.Halawa</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    background: linear-gradient(270deg,#00c6ff,#0072ff,#00f2fe,#4facfe);
+    background-size:600% 600%;
+    animation:bgMove 15s ease infinite;
+}
+@keyframes bgMove{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.box{
+    width:650px;
+    padding:70px;
+    background:rgba(255,255,255,0.15);
+    border-radius:30px;
+    backdrop-filter:blur(25px);
+    box-shadow:0 0 60px rgba(0,242,254,0.6);
+    font-size:22px;
+    text-align:center;
+}
+.btn{
+    margin-top:30px;
+    padding:15px 50px;
+    background:white;
+    color:black;
+    border-radius:40px;
+    display:inline-block;
+    text-decoration:none;
+    transition:0.3s;
+}
+.btn:hover{transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1>👤 Biodata Anggota 2</h1>
+<p><b>Nama:</b> Nama Lengkap 2</p>
+<p><b>NIM:</b> 22345678</p>
+<p><b>Jurusan:</b> Sistem Informasi</p>
+<p><b>Email:</b> anggota2@gmail.com</p>
+
+<a href="tim.html" class="btn">⬅ Kembali ke Tim</a>
+<br><br>
+<a href="index.html" class="btn">🏠 Kembali ke Beranda</a>
+</div>
+
+<script>
+// Partikel random background
+for(let i=0;i<50;i++){
+    let p=document.createElement("div");
+    p.style.position="absolute";
+    let size=Math.random()*50+10;
+    p.style.width=size+"px";
+    p.style.height=size+"px";
+    let shapes=["50%","10px","polygon(50% 0%,0% 100%,100% 100%)"];
+    let shape=shapes[Math.floor(Math.random()*shapes.length)];
+    if(shape==="50%"){p.style.borderRadius="50%";}
+    else if(shape==="10px"){p.style.borderRadius="10px";}
+    else{p.style.clipPath=shape;}
+    p.style.left=Math.random()*100+"%";
+    p.style.top=Math.random()*100+"%";
+    let colors=["#00f2fe","#0072ff","#4facfe","#fff"];
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.opacity=0.4;
+    p.style.animation=`float${i%3} ${(10+Math.random()*20)}s linear infinite`;
+    document.body.appendChild(p);
+}
+// Float animations
+for(let j=0;j<3;j++){
+    let style=document.createElement('style');
+    style.innerHTML=`@keyframes float${j}{0%{transform:translateY(100vh);}50%{transform:translateY(50vh);}100%{transform:translateY(-10vh);}}`;
+    document.head.appendChild(style);
+}
+</script>
+
+</body>
+</html>
